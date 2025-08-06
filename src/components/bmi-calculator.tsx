@@ -10,7 +10,6 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import type { BmiData } from '@/types';
 
 const bmiSchema = z.object({
   height: z.coerce.number().positive("Height must be positive."),
@@ -23,7 +22,10 @@ const bmiSchema = z.object({
 type BmiFormValues = z.infer<typeof bmiSchema>;
 
 type BmiCalculatorProps = {
-    onBmiCalculated: (goals: {maintenance: number, cutting: number, bulking: number}) => void;
+    onBmiCalculated: (goals: {
+        calories: {maintenance: number, cutting: number, bulking: number},
+        protein: {maintenance: number, cutting: number, bulking: number},
+    }) => void;
 }
 
 export function BmiCalculator({ onBmiCalculated }: BmiCalculatorProps) {
@@ -66,10 +68,22 @@ export function BmiCalculator({ onBmiCalculated }: BmiCalculatorProps) {
     const cuttingCalories = maintenanceCalories - 500;
     const bulkingCalories = maintenanceCalories + 500;
     
+    // Protein Calculation (e.g., 1.6g/kg for cut/maintain, 2.0g/kg for bulk)
+    const proteinMaintenance = data.weight * 1.6;
+    const proteinCutting = data.weight * 1.6;
+    const proteinBulking = data.weight * 2.0;
+
     onBmiCalculated({
-        maintenance: maintenanceCalories,
-        cutting: cuttingCalories,
-        bulking: bulkingCalories,
+        calories: {
+            maintenance: maintenanceCalories,
+            cutting: cuttingCalories,
+            bulking: bulkingCalories,
+        },
+        protein: {
+            maintenance: proteinMaintenance,
+            cutting: proteinCutting,
+            bulking: proteinBulking,
+        }
     });
   };
 
