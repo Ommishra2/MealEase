@@ -56,7 +56,7 @@ export function RecipeBook({ recipes, onAddRecipe, onUpdateRecipe, onDeleteRecip
               <Accordion type="single" collapsible className="w-full">
                 {recipes.map((recipe) => (
                   <AccordionItem value={recipe.id} key={recipe.id} className="border-b-0 mb-2">
-                     <div className="flex items-center justify-between w-full group bg-secondary/50 hover:bg-secondary/80 rounded-lg p-2 pr-4">
+                     <div className="flex items-center justify-between w-full group bg-secondary/50 hover:bg-secondary/80 rounded-lg p-2 pr-4 transition-all duration-300 hover:scale-105">
                         <AccordionTrigger className="font-headline text-base hover:no-underline p-2 rounded-lg flex-1 justify-start">
                           <div className="flex items-center gap-3">
                             <div className="p-2 bg-primary/10 rounded-full text-primary">

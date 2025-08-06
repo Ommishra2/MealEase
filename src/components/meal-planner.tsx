@@ -34,7 +34,7 @@ export function MealPlanner({
         {days.map((day) => {
           const mealsForDay = plannedMeals.filter((meal) => meal.dayOfWeek === day);
           return (
-            <Card key={day} className="flex flex-col rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+            <Card key={day} className="flex flex-col rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
               <CardHeader className="bg-primary/10">
                 <CardTitle className="text-center font-headline text-lg text-primary">{day}</CardTitle>
               </CardHeader>

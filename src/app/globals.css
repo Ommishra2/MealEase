@@ -8,25 +8,25 @@ body {
 
 @layer base {
   :root {
-    --background: 240 10% 97%;
+    --background: 240 20% 98%;
     --foreground: 240 5% 15%;
     --card: 240 10% 100%;
     --card-foreground: 240 5% 15%;
     --popover: 240 10% 100%;
     --popover-foreground: 240 5% 15%;
-    --primary: 217 91% 60%;
+    --primary: 250 85% 65%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 240 5% 90%;
+    --secondary: 240 10% 92%;
     --secondary-foreground: 240 5% 20%;
     --muted: 240 5% 90%;
     --muted-foreground: 240 5% 45%;
-    --accent: 330 85% 60%;
+    --accent: 30 95% 60%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     --border: 240 5% 88%;
     --input: 240 5% 92%;
-    --ring: 217 91% 60%;
+    --ring: 250 85% 65%;
     --radius: 0.8rem;
     --sidebar-background: 240 10% 100%;
     --sidebar-foreground: 240 5% 15%;
@@ -39,25 +39,25 @@ body {
 
   }
   .dark {
-    --background: 0 0% 0%;
+    --background: 240 10% 4%;
     --foreground: 240 5% 95%;
     --card: 240 5% 10%;
     --card-foreground: 240 5% 95%;
     --popover: 240 5% 10%;
     --popover-foreground: 240 5% 95%;
-    --primary: 217 91% 65%;
+    --primary: 250 85% 70%;
     --primary-foreground: 0 0% 100%;
     --secondary: 240 5% 15%;
     --secondary-foreground: 240 5% 90%;
     --muted: 240 5% 15%;
     --muted-foreground: 240 5% 65%;
-    --accent: 330 85% 65%;
+    --accent: 30 95% 65%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 70% 50%;
     --destructive-foreground: 0 0% 98%;
     --border: 240 5% 20%;
     --input: 240 5% 22%;
-    --ring: 217 91% 65%;
+    --ring: 250 85% 70%;
     --sidebar-background: 240 5% 8%;
     --sidebar-foreground: 240 5% 95%;
     --sidebar-primary: var(--primary);
