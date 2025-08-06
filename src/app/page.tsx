@@ -1,12 +1,13 @@
 'use client';
 
 import { useState } from 'react';
-import { BookMarked, CalendarDays, PanelLeft, ShoppingCart, UtensilsCrossed } from 'lucide-react';
+import { BookMarked, CalendarDays, PanelLeft, ShoppingCart, UtensilsCrossed, HeartPulse } from 'lucide-react';
 import type { PlannedMeal, Recipe, ShoppingListItem, PlannedMealForAI } from '@/types';
 import { generateShoppingList } from '@/ai/flows/generate-shopping-list';
 import { MealPlanner } from '@/components/meal-planner';
 import { RecipeBook } from '@/components/recipe-book';
 import { ShoppingListComponent } from '@/components/shopping-list';
+import { HealthTracker } from '@/components/health-tracker';
 import { useToast } from "@/hooks/use-toast";
 import { Sidebar, SidebarContent, SidebarFooter, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarTrigger, useSidebar } from '@/components/ui/sidebar';
 import { ThemeToggle } from '@/components/theme-toggle';
@@ -24,6 +25,8 @@ const initialRecipes: Recipe[] = [
       { name: 'Cream', quantity: 100, unit: 'ml' },
       { name: 'Garam Masala', quantity: 1, unit: 'tbsp' },
     ],
+    servings: 4,
+    macros: { calories: 450, protein: 18, carbs: 15, fat: 35 },
   },
   {
     id: '2',
@@ -37,6 +40,8 @@ const initialRecipes: Recipe[] = [
       { name: 'Cumin Seeds', quantity: 1, unit: 'tsp' },
       { name: 'Turmeric Powder', quantity: 0.5, unit: 'tsp' },
     ],
+    servings: 4,
+    macros: { calories: 300, protein: 12, carbs: 40, fat: 10 },
   },
    {
     id: '3',
@@ -50,6 +55,8 @@ const initialRecipes: Recipe[] = [
       { name: 'Coriander Powder', quantity: 1, unit: 'tsp' },
       { name: 'Oil', quantity: 2, unit: 'tbsp' },
     ],
+    servings: 4,
+    macros: { calories: 250, protein: 5, carbs: 30, fat: 12 },
   },
 ];
 
@@ -181,6 +188,8 @@ function MainContent() {
           onGenerate={handleGenerateShoppingList}
           isGenerating={isGenerating}
         />;
+      case 'health-tracker':
+        return <HealthTracker plannedMeals={plannedMeals} />;
       default:
         return null;
     }
@@ -211,6 +220,12 @@ function MainContent() {
                     <SidebarMenuButton isActive={activeTab === 'shopping-list'} onClick={() => setActiveTab('shopping-list')} tooltip="Shopping List">
                         <ShoppingCart />
                         <span>Shopping List</span>
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                    <SidebarMenuButton isActive={activeTab === 'health-tracker'} onClick={() => setActiveTab('health-tracker')} tooltip="Health Tracker">
+                        <HeartPulse />
+                        <span>Health Tracker</span>
                     </SidebarMenuButton>
                 </SidebarMenuItem>
             </SidebarMenu>

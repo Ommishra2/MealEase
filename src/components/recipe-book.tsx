@@ -4,9 +4,10 @@ import { useState } from 'react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Edit, Plus, Trash2, Soup } from 'lucide-react';
+import { Edit, Plus, Trash2, Soup, Zap } from 'lucide-react';
 import { RecipeForm } from './recipe-form';
 import type { Recipe } from '@/types';
+import { generateRecipeDetails } from '@/ai/flows/generate-recipe-details';
 
 type RecipeBookProps = {
   recipes: Recipe[];
@@ -92,6 +93,15 @@ export function RecipeBook({ recipes, onAddRecipe, onUpdateRecipe, onDeleteRecip
                         <div className="md:col-span-2">
                           <h4 className="font-semibold mb-3 text-primary">Instructions</h4>
                           <p className="text-sm whitespace-pre-wrap leading-relaxed">{recipe.instructions}</p>
+                        </div>
+                      </div>
+                      <div className="mt-4 pt-4 border-t">
+                        <h4 className="font-semibold mb-3 text-primary">Nutrition per serving</h4>
+                        <div className="flex justify-around text-sm text-center">
+                            <div><span className="font-bold block">{recipe.macros.calories}</span><span>Calories</span></div>
+                            <div><span className="font-bold block">{recipe.macros.protein}g</span><span>Protein</span></div>
+                            <div><span className="font-bold block">{recipe.macros.carbs}g</span><span>Carbs</span></div>
+                            <div><span className="font-bold block">{recipe.macros.fat}g</span><span>Fat</span></div>
                         </div>
                       </div>
                     </AccordionContent>
