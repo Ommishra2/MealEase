@@ -8,7 +8,8 @@ import { MealPlanner } from '@/components/meal-planner';
 import { RecipeBook } from '@/components/recipe-book';
 import { ShoppingListComponent } from '@/components/shopping-list';
 import { useToast } from "@/hooks/use-toast";
-import { Sidebar, SidebarContent, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarTrigger, useSidebar } from '@/components/ui/sidebar';
+import { Sidebar, SidebarContent, SidebarFooter, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarTrigger, useSidebar } from '@/components/ui/sidebar';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 const initialRecipes: Recipe[] = [
   {
@@ -198,6 +199,9 @@ function MainContent() {
                 </SidebarMenuItem>
             </SidebarMenu>
         </SidebarContent>
+        <SidebarFooter>
+          <ThemeToggle />
+        </SidebarFooter>
        </Sidebar>
 
       <SidebarInset>
