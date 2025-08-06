@@ -56,26 +56,26 @@ export function RecipeBook({ recipes, onAddRecipe, onUpdateRecipe, onDeleteRecip
               <Accordion type="single" collapsible className="w-full">
                 {recipes.map((recipe) => (
                   <AccordionItem value={recipe.id} key={recipe.id} className="border-b-0 mb-2">
-                    <AccordionTrigger className="font-headline text-base hover:no-underline bg-secondary/50 hover:bg-secondary/80 rounded-lg p-4 group">
-                      <div className="flex items-center justify-between w-full">
-                        <div className="flex items-center gap-3">
-                           <div className="p-2 bg-primary/10 rounded-full text-primary">
-                             <Soup className="h-5 w-5"/>
-                           </div>
-                           <span>{recipe.name}</span>
-                        </div>
+                     <div className="flex items-center justify-between w-full group bg-secondary/50 hover:bg-secondary/80 rounded-lg p-2 pr-4">
+                        <AccordionTrigger className="font-headline text-base hover:no-underline p-2 rounded-lg flex-1 justify-start">
+                          <div className="flex items-center gap-3">
+                            <div className="p-2 bg-primary/10 rounded-full text-primary">
+                              <Soup className="h-5 w-5"/>
+                            </div>
+                            <span>{recipe.name}</span>
+                          </div>
+                        </AccordionTrigger>
                         <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                           <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => {e.stopPropagation(); handleEdit(recipe)}}>
+                           <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full" onClick={() => handleEdit(recipe)}>
                               <Edit className="h-4 w-4"/>
                               <span className="sr-only">Edit Recipe</span>
                            </Button>
-                           <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full hover:bg-destructive/10" onClick={(e) => {e.stopPropagation(); onDeleteRecipe(recipe.id)}}>
+                           <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full hover:bg-destructive/10" onClick={() => onDeleteRecipe(recipe.id)}>
                               <Trash2 className="h-4 w-4 text-destructive/80"/>
                               <span className="sr-only">Delete Recipe</span>
                            </Button>
                         </div>
                       </div>
-                    </AccordionTrigger>
                     <AccordionContent className="p-4 bg-card rounded-b-lg mt-[-2px]">
                       <div className="grid md:grid-cols-3 gap-6">
                         <div className="md:col-span-1">
