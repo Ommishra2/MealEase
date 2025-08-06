@@ -14,25 +14,41 @@ import { ThemeToggle } from '@/components/theme-toggle';
 const initialRecipes: Recipe[] = [
   {
     id: '1',
-    name: 'Spaghetti Bolognese',
-    instructions: '1. Brown the mince. 2. Add onions and garlic. 3. Add tomatoes and simmer. 4. Cook spaghetti. 5. Serve.',
+    name: 'Paneer Butter Masala',
+    instructions: '1. Sauté onions, ginger, and garlic. 2. Add tomato puree and cook. 3. Add spices and paneer. 4. Finish with cream and kasuri methi.',
     ingredients: [
-      { name: 'Spaghetti', quantity: 500, unit: 'g' },
-      { name: 'Minced Beef', quantity: 500, unit: 'g' },
-      { name: 'Onion', quantity: 1, unit: 'item' },
-      { name: 'Chopped Tomatoes', quantity: 400, unit: 'g' },
+      { name: 'Paneer', quantity: 250, unit: 'g' },
+      { name: 'Onion', quantity: 2, unit: 'item' },
+      { name: 'Tomato Puree', quantity: 200, unit: 'g' },
+      { name: 'Cashews', quantity: 50, unit: 'g' },
+      { name: 'Cream', quantity: 100, unit: 'ml' },
+      { name: 'Garam Masala', quantity: 1, unit: 'tbsp' },
     ],
   },
   {
     id: '2',
-    name: 'Chicken Caesar Salad',
-    instructions: '1. Grill chicken. 2. Chop lettuce. 3. Mix with dressing and croutons. 4. Top with chicken and parmesan.',
+    name: 'Dal Tadka',
+    instructions: '1. Pressure cook lentils with turmeric. 2. Prepare tadka with ghee, cumin, asafoetida, and dried red chilies. 3. Pour tadka over cooked dal.',
     ingredients: [
-      { name: 'Chicken Breast', quantity: 2, unit: 'item' },
-      { name: 'Romaine Lettuce', quantity: 1, unit: 'head' },
-      { name: 'Caesar Dressing', quantity: 100, unit: 'ml' },
-      { name: 'Croutons', quantity: 50, unit: 'g' },
-      { name: 'Parmesan Cheese', quantity: 30, unit: 'g' },
+      { name: 'Toor Dal', quantity: 200, unit: 'g' },
+      { name: 'Onion', quantity: 1, unit: 'item' },
+      { name: 'Tomato', quantity: 1, unit: 'item' },
+      { name: 'Ghee', quantity: 2, unit: 'tbsp' },
+      { name: 'Cumin Seeds', quantity: 1, unit: 'tsp' },
+      { name: 'Turmeric Powder', quantity: 0.5, unit: 'tsp' },
+    ],
+  },
+   {
+    id: '3',
+    name: 'Aloo Gobi',
+    instructions: '1. Sauté cumin seeds in oil. 2. Add onions and ginger-garlic paste. 3. Add potatoes, cauliflower, and spices. 4. Cook until tender.',
+    ingredients: [
+      { name: 'Potatoes', quantity: 2, unit: 'item' },
+      { name: 'Cauliflower', quantity: 1, unit: 'head' },
+      { name: 'Onion', quantity: 1, unit: 'item' },
+      { name: 'Turmeric Powder', quantity: 1, unit: 'tsp' },
+      { name: 'Coriander Powder', quantity: 1, unit: 'tsp' },
+      { name: 'Oil', quantity: 2, unit: 'tbsp' },
     ],
   },
 ];
@@ -40,7 +56,7 @@ const initialRecipes: Recipe[] = [
 const initialPlannedMeals: PlannedMeal[] = [
     { id: '1', dayOfWeek: 'Monday', recipe: initialRecipes[0], eaten: false },
     { id: '2', dayOfWeek: 'Wednesday', recipe: initialRecipes[1], eaten: true },
-    { id: '3', dayOfWeek: 'Friday', recipe: initialRecipes[0], eaten: false },
+    { id: '3', dayOfWeek: 'Friday', recipe: initialRecipes[2], eaten: false },
 ];
 
 const DAYS_OF_WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
