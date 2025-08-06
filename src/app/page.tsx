@@ -1,14 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { BookMarked, CalendarDays, ShoppingCart, UtensilsCrossed } from 'lucide-react';
+import { BookMarked, CalendarDays, PanelLeft, ShoppingCart, UtensilsCrossed } from 'lucide-react';
 import type { PlannedMeal, Recipe, ShoppingListItem, PlannedMealForAI } from '@/types';
 import { generateShoppingList } from '@/ai/flows/generate-shopping-list';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { MealPlanner } from '@/components/meal-planner';
 import { RecipeBook } from '@/components/recipe-book';
 import { ShoppingListComponent } from '@/components/shopping-list';
 import { useToast } from "@/hooks/use-toast";
+import { Sidebar, SidebarContent, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarTrigger, useSidebar } from '@/components/ui/sidebar';
 
 const initialRecipes: Recipe[] = [
   {
@@ -44,12 +44,14 @@ const initialPlannedMeals: PlannedMeal[] = [
 
 const DAYS_OF_WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
-export default function Home() {
+function MainContent() {
+  const [activeTab, setActiveTab] = useState('planner');
   const [recipes, setRecipes] = useState<Recipe[]>(initialRecipes);
   const [plannedMeals, setPlannedMeals] = useState<PlannedMeal[]>(initialPlannedMeals);
   const [shoppingList, setShoppingList] = useState<ShoppingListItem[]>([]);
   const [isGenerating, setIsGenerating] = useState(false);
   const { toast } = useToast();
+  const { open: sidebarOpen } = useSidebar();
 
   const handleAddRecipe = (recipe: Omit<Recipe, 'id'>) => {
     const newRecipe = { ...recipe, id: new Date().toISOString() };
@@ -138,62 +140,87 @@ export default function Home() {
     }
   };
 
+  const renderContent = () => {
+    switch (activeTab) {
+      case 'planner':
+        return <MealPlanner
+          days={DAYS_OF_WEEK}
+          plannedMeals={plannedMeals}
+          recipes={recipes}
+          onAddMeal={handleAddMeal}
+          onToggleMealEaten={handleToggleMealEaten}
+          onDeleteMeal={handleDeleteMeal}
+        />;
+      case 'recipes':
+        return <RecipeBook
+          recipes={recipes}
+          onAddRecipe={handleAddRecipe}
+          onUpdateRecipe={handleUpdateRecipe}
+          onDeleteRecipe={handleDeleteRecipe}
+        />;
+      case 'shopping-list':
+        return <ShoppingListComponent
+          shoppingList={shoppingList}
+          onGenerate={handleGenerateShoppingList}
+          isGenerating={isGenerating}
+        />;
+      default:
+        return null;
+    }
+  }
+
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground">
-      <header className="flex items-center justify-between p-4 border-b border-border shadow-sm">
-        <div className="flex items-center gap-2">
-          <UtensilsCrossed className="h-8 w-8 text-primary" />
-          <h1 className="text-2xl font-bold font-headline">MealEase</h1>
+    <>
+       <Sidebar variant="floating" collapsible="icon">
+        <div className="flex items-center gap-2 p-2">
+           <UtensilsCrossed className="h-8 w-8 text-primary" />
+           <h1 className="text-2xl font-bold font-headline group-data-[collapsible=icon]:hidden">MealEase</h1>
         </div>
-      </header>
+        <SidebarContent>
+            <SidebarMenu>
+                <SidebarMenuItem>
+                    <SidebarMenuButton isActive={activeTab === 'planner'} onClick={() => setActiveTab('planner')} tooltip="Planner">
+                        <CalendarDays />
+                        <span>Planner</span>
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                    <SidebarMenuButton isActive={activeTab === 'recipes'} onClick={() => setActiveTab('recipes')} tooltip="Recipes">
+                        <BookMarked />
+                        <span>Recipes</span>
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                    <SidebarMenuButton isActive={activeTab === 'shopping-list'} onClick={() => setActiveTab('shopping-list')} tooltip="Shopping List">
+                        <ShoppingCart />
+                        <span>Shopping List</span>
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+            </SidebarMenu>
+        </SidebarContent>
+       </Sidebar>
 
-      <main className="flex-1 p-4 md:p-6">
-        <Tabs defaultValue="planner" className="w-full">
-          <TabsList className="grid w-full grid-cols-3 max-w-lg mx-auto">
-            <TabsTrigger value="planner">
-              <CalendarDays className="h-4 w-4 mr-2" /> Planner
-            </TabsTrigger>
-            <TabsTrigger value="recipes">
-              <BookMarked className="h-4 w-4 mr-2" /> Recipes
-            </TabsTrigger>
-            <TabsTrigger value="shopping-list">
-              <ShoppingCart className="h-4 w-4 mr-2" /> Shopping List
-            </TabsTrigger>
-          </TabsList>
-
-          <TabsContent value="planner" className="mt-6">
-            <MealPlanner
-              days={DAYS_OF_WEEK}
-              plannedMeals={plannedMeals}
-              recipes={recipes}
-              onAddMeal={handleAddMeal}
-              onToggleMealEaten={handleToggleMealEaten}
-              onDeleteMeal={handleDeleteMeal}
-            />
-          </TabsContent>
-
-          <TabsContent value="recipes" className="mt-6">
-            <RecipeBook
-              recipes={recipes}
-              onAddRecipe={handleAddRecipe}
-              onUpdateRecipe={handleUpdateRecipe}
-              onDeleteRecipe={handleDeleteRecipe}
-            />
-          </TabsContent>
-
-          <TabsContent value="shopping-list" className="mt-6">
-            <ShoppingListComponent
-              shoppingList={shoppingList}
-              onGenerate={handleGenerateShoppingList}
-              isGenerating={isGenerating}
-            />
-          </TabsContent>
-        </Tabs>
-      </main>
-
-      <footer className="py-4 text-center text-sm text-muted-foreground border-t">
-        <p>Made with ❤️ for easy meal planning.</p>
-      </footer>
-    </div>
+      <SidebarInset>
+        <header className="flex items-center justify-between p-4 border-b border-border shadow-sm bg-card md:hidden sticky top-0 z-10">
+          <div className="flex items-center gap-2">
+            <UtensilsCrossed className="h-8 w-8 text-primary" />
+            <h1 className="text-2xl font-bold font-headline">MealEase</h1>
+          </div>
+          <SidebarTrigger>
+            <PanelLeft/>
+          </SidebarTrigger>
+        </header>
+        <main className="flex-1 p-4 md:p-6">
+            {renderContent()}
+        </main>
+        <footer className="py-4 text-center text-sm text-muted-foreground border-t">
+          <p>Made with ❤️ for easy meal planning.</p>
+        </footer>
+      </SidebarInset>
+    </>
   );
+}
+
+export default function Home() {
+    return <MainContent />
 }

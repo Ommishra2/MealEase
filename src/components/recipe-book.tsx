@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Edit, Plus, Trash2 } from 'lucide-react';
+import { Edit, Plus, Trash2, Soup } from 'lucide-react';
 import { RecipeForm } from './recipe-form';
 import type { Recipe } from '@/types';
 
@@ -39,67 +39,79 @@ export function RecipeBook({ recipes, onAddRecipe, onUpdateRecipe, onDeleteRecip
   }
 
   return (
-    <Card>
-      <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle>My Recipes</CardTitle>
-        <Button onClick={handleAddNew}>
-          <Plus className="mr-2 h-4 w-4" /> Add Recipe
-        </Button>
-      </CardHeader>
-      <CardContent>
-        {recipes.length > 0 ? (
-          <Accordion type="single" collapsible className="w-full">
-            {recipes.map((recipe) => (
-              <AccordionItem value={recipe.id} key={recipe.id}>
-                <AccordionTrigger className="font-headline text-lg hover:no-underline">
-                  <div className="flex items-center justify-between w-full pr-4">
-                    <span>{recipe.name}</span>
-                    <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                       <Button variant="ghost" size="icon" className="h-8 w-8" onClick={(e) => {e.stopPropagation(); handleEdit(recipe)}}>
-                          <Edit className="h-4 w-4"/>
-                          <span className="sr-only">Edit Recipe</span>
-                       </Button>
-                       <Button variant="ghost" size="icon" className="h-8 w-8 hover:bg-destructive/10" onClick={(e) => {e.stopPropagation(); onDeleteRecipe(recipe.id)}}>
-                          <Trash2 className="h-4 w-4 text-destructive/80"/>
-                          <span className="sr-only">Delete Recipe</span>
-                       </Button>
-                    </div>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="p-4 bg-background/50 rounded-md">
-                  <div className="grid md:grid-cols-3 gap-4">
-                    <div className="md:col-span-1">
-                      <h4 className="font-semibold mb-2">Ingredients</h4>
-                      <ul className="list-disc pl-5 space-y-1 text-sm">
-                        {recipe.ingredients.map((ing, index) => (
-                          <li key={index}>
-                            {ing.quantity} {ing.unit} {ing.name}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div className="md:col-span-2">
-                      <h4 className="font-semibold mb-2">Instructions</h4>
-                      <p className="text-sm whitespace-pre-wrap">{recipe.instructions}</p>
-                    </div>
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        ) : (
-          <div className="text-center py-12 text-muted-foreground">
-            <p>No recipes found.</p>
-            <Button variant="link" onClick={handleAddNew}>Add your first recipe</Button>
-          </div>
-        )}
-      </CardContent>
-      <RecipeForm
-        isOpen={isFormOpen}
-        onOpenChange={setIsFormOpen}
-        onSave={handleSave}
-        recipe={editingRecipe}
-      />
-    </Card>
+    <div className="max-w-4xl mx-auto">
+        <div className="text-center mb-8">
+            <h2 className="text-3xl font-bold font-headline tracking-tight">My Recipe Book</h2>
+            <p className="text-muted-foreground mt-2">Your personal collection of culinary creations.</p>
+        </div>
+        <Card className="rounded-xl shadow-lg">
+          <CardHeader className="flex flex-row items-center justify-between p-4 border-b">
+            <CardTitle className="text-lg">All Recipes</CardTitle>
+            <Button onClick={handleAddNew} className="rounded-full">
+              <Plus className="mr-2 h-4 w-4" /> Add Recipe
+            </Button>
+          </CardHeader>
+          <CardContent className="p-4">
+            {recipes.length > 0 ? (
+              <Accordion type="single" collapsible className="w-full">
+                {recipes.map((recipe) => (
+                  <AccordionItem value={recipe.id} key={recipe.id} className="border-b-0 mb-2">
+                    <AccordionTrigger className="font-headline text-base hover:no-underline bg-secondary/50 hover:bg-secondary/80 rounded-lg p-4 group">
+                      <div className="flex items-center justify-between w-full">
+                        <div className="flex items-center gap-3">
+                           <div className="p-2 bg-primary/10 rounded-full text-primary">
+                             <Soup className="h-5 w-5"/>
+                           </div>
+                           <span>{recipe.name}</span>
+                        </div>
+                        <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                           <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full" onClick={(e) => {e.stopPropagation(); handleEdit(recipe)}}>
+                              <Edit className="h-4 w-4"/>
+                              <span className="sr-only">Edit Recipe</span>
+                           </Button>
+                           <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full hover:bg-destructive/10" onClick={(e) => {e.stopPropagation(); onDeleteRecipe(recipe.id)}}>
+                              <Trash2 className="h-4 w-4 text-destructive/80"/>
+                              <span className="sr-only">Delete Recipe</span>
+                           </Button>
+                        </div>
+                      </div>
+                    </AccordionTrigger>
+                    <AccordionContent className="p-4 bg-card rounded-b-lg mt-[-2px]">
+                      <div className="grid md:grid-cols-3 gap-6">
+                        <div className="md:col-span-1">
+                          <h4 className="font-semibold mb-3 text-primary">Ingredients</h4>
+                          <ul className="space-y-2 text-sm">
+                            {recipe.ingredients.map((ing, index) => (
+                              <li key={index} className="flex items-center">
+                                <span className="text-primary font-bold mr-2">&bull;</span>
+                                {ing.quantity} {ing.unit} - {ing.name}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                        <div className="md:col-span-2">
+                          <h4 className="font-semibold mb-3 text-primary">Instructions</h4>
+                          <p className="text-sm whitespace-pre-wrap leading-relaxed">{recipe.instructions}</p>
+                        </div>
+                      </div>
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            ) : (
+              <div className="text-center py-16 text-muted-foreground">
+                <p className="text-lg mb-2">Your recipe book is empty.</p>
+                <Button variant="link" onClick={handleAddNew} className="text-lg">Add your first recipe</Button>
+              </div>
+            )}
+          </CardContent>
+          <RecipeForm
+            isOpen={isFormOpen}
+            onOpenChange={setIsFormOpen}
+            onSave={handleSave}
+            recipe={editingRecipe}
+          />
+        </Card>
+    </div>
   );
 }
