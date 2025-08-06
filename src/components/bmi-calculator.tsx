@@ -33,7 +33,7 @@ export function BmiCalculator({ onBmiCalculated }: BmiCalculatorProps) {
 
   const form = useForm<BmiFormValues>({
     resolver: zodResolver(bmiSchema),
-    defaultValues: { gender: 'male', activityLevel: 'moderate' },
+    defaultValues: { height: '' as any, weight: '' as any, age: '' as any, gender: 'male', activityLevel: 'moderate' },
   });
 
   const onSubmit = (data: BmiFormValues) => {
